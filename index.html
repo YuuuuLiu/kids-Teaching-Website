@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小兔加法樂園</title>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小兔學習樂園</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(#b7eaff,#edfaff 76%);min-height:100svh;color:#314563;font: bold 20px "Microsoft JhengHei",sans-serif;display:flow-root}svg{vertical-align:middle}button{font:inherit;color:inherit;cursor:pointer;border:0;background:white;border-radius:99px;transition:transform .15s}button:active{transform:translateY(4px)}button:focus-visible{outline:4px solid #653ed9}header,nav,.row,.choices,.tools,button{display:flex;align-items:center;justify-content:center;gap:12px}header{justify-content:space-between;padding:22px 5%;font-size:27px;letter-spacing:1px}header b{white-space:nowrap}header button,.tools button{font-size:17px;padding:12px 19px;gap:8px;box-shadow:0 4px #406a9621}button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .land{position:fixed;bottom:0;left:0;width:100%;z-index:-1;height:42vh}.cloud{position:fixed;z-index:-2;width:16vw;left:2%;top:19%}.right{left:auto;right:1%;top:32%;width:13vw}
@@ -20,6 +20,29 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 #board .blue{background:radial-gradient(circle at 34% 28%,#bbf3ff 8%,#48aff6 12%)}
 [aria-pressed=true]{outline:5px solid #674cc4;outline-offset:4px}
 @media(max-width:650px){.advanced .friend{bottom:-107px}.advanced #msg,.sum{font-size:15px}#board{font-size:19px}.advanced .choices button{height:58px}.advanced .tools{margin-top:22px}.advanced main{padding-top:12px}.frame{width:235px}.pool>*{width:min(8.2%,39px)}}
+
+[hidden]{display:none!important}
+#home{max-width:850px;margin:clamp(12px,5vh,65px) auto 55px;text-align:center;padding:0 20px}
+#home h2{font-size:clamp(28px,4vw,44px);margin:0 0 30px;letter-spacing:2px}
+#home h2 span{display:inline-block;transform:rotate(-10deg);color:#e5a022}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.path{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#264967;border-radius:38px;border:6px solid white;background:linear-gradient(#fff3d4,#fffdf4);padding:24px 12px 30px;box-shadow:0 9px #efcf92,0 22px 35px #375a7a24}
+.path svg{width:92%;height:auto;stroke:none;fill:inherit}
+.path b{font-size:clamp(24px,3vw,34px);letter-spacing:2px}
+.path small{font-size:17px;font-weight:600}
+.path em{font-style:normal;display:inline-block;background:#216d60;color:white;border-radius:35px;padding:13px 30px;margin-top:5px}
+.path:enabled:hover{transform:translateY(-4px)}
+.path:disabled{cursor:default;background:linear-gradient(#eae3ff,#fbf9ff);color:#55467d;box-shadow:0 9px #cabbee,0 22px 35px #375a7a24;opacity:1}
+.path:disabled em{background:#e7dff8;color:#68558e}
+#backHome{font-size:16px;background:#eaf5ff;color:#356daa;padding:10px 16px}
+#menu{display:flex;justify-content:center;gap:12px;align-items:center;margin-bottom:14px}
+#menu #nine{margin:0;font-size:16px}
+@media(max-width:610px){
+#home{margin:4vh auto 38px;padding:0 14px}.paths{grid-template-columns:1fr;gap:24px}
+.path{display:grid;grid-template-columns:45% 55%;gap:9px 0;padding:18px 5px;border-radius:29px;min-height:180px}
+.path svg{grid-row:1/4;width:100%}.path small{font-size:14px}.path em{justify-self:center;padding:10px 16px;font-size:16px}
+#menu #nine,#backHome{font-size:14px;padding:10px 12px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="apple" viewBox="0 0 100 105"><path d="M50 35Q52 18 43 10" fill="none" stroke="#864a29" stroke-width="6"/><path fill="#71b747" d="M51 23Q54 3 79 4Q76 25 51 23"/><path fill="#dc3e40" d="M50 29C-8 3 -3 84 29 99Q36 102 50 98Q70 107 84 83C106 43 86 11 50 29"/><path fill="#ff5950" d="M50 29C-3 6 0 75 27 90Q38 96 49 92Q75 103 88 60Q96 10 50 29"/><path stroke="#ffb6a0" stroke-width="8" fill="none" d="M21 52Q22 42 31 39"/></symbol>
@@ -30,16 +53,44 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 </defs></svg>
 <svg class="cloud" viewBox="0 0 200 86"><use href="#cloud"/></svg><svg class="cloud right" viewBox="0 0 200 86"><use href="#cloud"/></svg>
 <svg class="land" viewBox="0 0 1440 350" preserveAspectRatio="none"><path fill="#ade09e" d="M0 90Q140 0 430 200L920 220Q1270 -20 1440 64V350H0"/><path fill="#88cf8c" d="M0 134Q310 220 790 240Q1190 134 1440 188V350H0"/><path fill="#c3e987" d="M0 242Q310 126 826 266Q1180 338 1440 198V350H0"/><use href="#flower" transform="translate(75 253)"/><use href="#flower" transform="translate(132 284) scale(.6)"/><use href="#flower" transform="translate(1325 223) scale(1.2)"/><use href="#flower" transform="translate(1383 260) scale(.65)"/><use href="#flower" transform="translate(1180 305) scale(.55)"/></svg>
-<header><b><svg width="55" height="50" viewBox="0 0 180 160"><use href="#bun"/></svg> 小兔加法樂園</b><button onclick="guide.showModal()"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>教學指南</button></header>
-<main><button id="nine" onclick="toggleNine()">第 9 關 · 湊十法</button><nav></nav><h1>一共有幾顆蘋果？</h1><div id="board" hidden></div><div class="row"><div class="group"></div>＋<div class="group"></div>＝<div class="result">?</div></div>
+<header><b><svg width="55" height="50" viewBox="0 0 180 160"><use href="#bun"/></svg> 小兔學習樂園</b><button onclick="guide.showModal()"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>教學指南</button></header>
+<section id="home" aria-label="選擇學習樂園">
+<h2><span>✦</span> 今天想玩什麼？ <span>✦</span></h2>
+<div class="paths">
+<button class="path" id="math" onclick="showMath(true)">
+<svg aria-hidden="true" viewBox="0 0 300 180">
+<ellipse cx="150" cy="159" rx="128" ry="14" fill="#f5dfa9"/>
+<use href="#bun" width="158" height="141" x="68" y="2"/>
+<use href="#apple" width="64" height="67" x="9" y="79" transform="rotate(-12 40 110)"/>
+<use href="#apple" width="59" height="62" x="228" y="75" transform="rotate(14 250 100)"/>
+<g text-anchor="middle" font-size="45" font-family="Arial" fill="white">
+<g transform="rotate(-9 90 130)"><rect x="58" y="104" width="61" height="59" rx="13" fill="#4488df"/><text x="89" y="150">1</text></g>
+<rect x="120" y="108" width="60" height="59" rx="13" fill="#21a288"/><text x="150" y="154">2</text>
+<g transform="rotate(9 212 130)"><rect x="182" y="104" width="60" height="59" rx="13" fill="#ef8542"/><text x="212" y="150">3</text></g>
+</g></svg>
+<b>數學樂園</b><small>數蘋果・加法・湊十法</small><em>開始玩 ▶</em></button>
+<button class="path" disabled>
+<svg aria-hidden="true" viewBox="0 0 300 180">
+<ellipse cx="150" cy="159" rx="119" ry="14" fill="#d9cfef"/>
+<path d="M28 84Q91 75 150 107Q204 77 272 84V156Q204 143 150 169Q90 144 28 156Z" fill="#8262c7"/>
+<path d="M37 73Q93 63 150 100Q206 63 263 73V145Q200 135 150 161Q99 135 37 145Z" fill="#fffdf4" stroke="#baaade" stroke-width="3"/>
+<path d="M150 99V160" stroke="#d1bde8" stroke-width="4"/>
+<g font-size="45" text-anchor="middle">
+<g transform="rotate(-12 80 75)"><rect x="48" y="42" width="62" height="68" rx="14" fill="#ffacbd"/><text x="79" y="93" fill="#842d54">ㄅ</text></g>
+<rect x="119" y="14" width="62" height="68" rx="14" fill="#ffda74"/><text x="150" y="66" fill="#83501b">ㄆ</text>
+<g transform="rotate(12 220 75)"><rect x="190" y="42" width="62" height="68" rx="14" fill="#89d8f9"/><text x="221" y="93" fill="#234e85">ㄇ</text></g>
+</g></svg>
+<b>注音樂園</b><small>認注音・聽發音・拼音</small><em>即將開放</em></button>
+</div></section>
+<main hidden><div id="menu"><button id="backHome" onclick="showMath(false)">← 回首頁</button><button id="nine" onclick="toggleNine()">第 9 關 · 湊十法</button></div><nav></nav><h1>一共有幾顆蘋果？</h1><div id="board" hidden></div><div class="row"><div class="group"></div>＋<div class="group"></div>＝<div class="result">?</div></div>
 <p id="msg" aria-live="polite"></p><div class="choices"></div>
 <div class="tools"><button onclick="readQ()"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20"/></svg>聽題目</button><button onclick="hint()"><svg viewBox="0 0 24 24"><path d="M9 17C9 13 5 14 5 9A7 7 0 1 1 19 9C19 14 15 13 15 17ZM10 21H14"/></svg>一起數</button></div>
 <svg class="friend" viewBox="0 0 200 240"><ellipse cx="100" cy="227" rx="86" ry="10" fill="#639f5833"/><g fill="#fffbed" stroke="#734c44" stroke-width="4"><ellipse cx="100" cy="176" rx="55" ry="51" fill="#ffcc51"/><ellipse cx="63" cy="212" rx="26" ry="19"/><ellipse cx="137" cy="212" rx="26" ry="19"/></g><use href="#bun" width="180" height="160" x="10" transform="rotate(-9 100 110)"/><use href="#apple" x="61" y="132" width="78" height="83"/><g fill="#fffbef" stroke="#734c44" stroke-width="4"><ellipse cx="57" cy="177" rx="20" ry="16"/><ellipse cx="143" cy="177" rx="20" ry="16"/></g></svg></main>
-<dialog id="guide"><h2>陪孩子玩加法</h2>大班｜約 10 分鐘｜準備 5 個積木
+<dialog id="guide"><h2>陪孩子玩加法</h2><p>從「數學樂園」開始，或直接選下方的練習範圍。注音樂園即將開放。</p>大班｜約 10 分鐘｜準備 5 個積木
 <p><b>① 先動手・2 分鐘</b><br>放 2 個積木，再拿來 1 個。請孩子把它們推在一起，邊指邊數，說出總數。</p>
 <p><b>② 看圖練習・5 分鐘</b><br>點一顆蘋果，數一聲。從左邊數到右邊，最後說出的數字就是總數。需要示範時按「一起數」。</p>
 <p><b>③ 說說看・3 分鐘</b><br>「＋」表示合起來，「＝」表示兩邊一樣多。請孩子念出「2 加 1 等於 3」，再用積木排出自己的題目。</p>
-<p><b>第 9 關・湊十法</b><br>拿 8 個紅積木和 5 個藍積木。請孩子移 2 個藍積木補滿 10，再加剩下的 3 個。遇到三個數，先找兩個合起來是 10 的數。</p><b>練習範圍</b>（更換後從第 1 題開始）<p class="tools"><button onclick="level(5)">5 以內</button><button onclick="level(10)">10 以內</button></p><button id="close" onclick="guide.close()">回到樂園</button></dialog>
+<p><b>第 9 關・湊十法</b><br>拿 8 個紅積木和 5 個藍積木。請孩子移 2 個藍積木補滿 10，再加剩下的 3 個。遇到三個數，先找兩個合起來是 10 的數。</p><b>練習範圍</b>（更換後從第 1 題開始）<p class="tools"><button onclick="level(5);guide.close();showMath(true)">5 以內</button><button onclick="level(10);guide.close();showMath(true)">10 以內</button></p><button id="close" onclick="guide.close()">回到樂園</button></dialog>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],guide=$('dialog'),msg=$('#msg');
 let limit,i,a,b,n,timer,done,qs;
@@ -147,5 +198,13 @@ function check9(x){
  draw();say(done?question+msg.textContent:stage==='move'?a+' 加 '+need+' 等於十。'+question:b+' 拆成 '+need+' 和 '+left+'。十加'+left+'是多少？')
 }
 
-guide.onclose=()=>stop();$('header button').addEventListener('click',stop);level(5)
+function showMath(open){
+ stop();
+ $('#home').hidden=open;
+ $('main').hidden=!open;
+ document.body.classList.toggle('advanced',open&&limit===20);
+ $(open?'#backHome':'#math').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+guide.onclose=()=>{stop();if(!$('main').hidden)return;document.body.classList.remove('advanced')};$('header button').addEventListener('click',stop);level(5)
 </script></html>
