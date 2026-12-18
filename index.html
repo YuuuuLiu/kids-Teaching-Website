@@ -9,6 +9,17 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 .friend{position:absolute;width:clamp(145px,18vw,268px);bottom:-60px;left:-22%;pointer-events:none}dialog{width:min(480px,92%);border:0;border-radius:30px;color:inherit;padding:25px;font-size:17px;line-height:1.65}dialog::backdrop{background:#23365575}dialog h2{margin:0}dialog button{padding:10px 16px;background:#edf3fa}dialog button.active,#close{background:#375d99;color:white}#close{margin:auto;width:100%}
 @media(max-width:1050px){.friend{width:130px;left:-7%}}
 @media(max-width:650px){header{font-size:19px;padding:14px 3%}header b svg{width:36px}header button{font-size:14px;padding:9px;gap:4px}main{width:94%;padding:20px 8px 24px;border-radius:32px;margin:18px auto 98px}nav svg{width:24px}nav{font-size:16px}.row{font-size:32px;gap:1%}.group{border-radius:17px;width:32%}.fruit{height:84px}.many button{width:33%}.many svg{max-height:40px}.fruit small{font-size:17px}.result{font-size:38px;border-radius:16px;padding:15px 0;border-width:3px}.choices button{height:69px;font-size:39px;border-radius:18px;width:26%}.tools{gap:10px}.tools button{font-size:15px;padding:11px}.friend{width:99px;left:0;bottom:-92px}#msg{font-size:16px}.land{height:26vh}}
+#nine{margin:0 auto 14px;padding:9px 22px;background:#ebe6ff;color:#5e479d;font-size:17px}
+.advanced main{margin-top:0;padding-top:16px}.advanced h1{margin:8px 0}.advanced #msg{margin:12px 0}.advanced .choices button{height:68px}.advanced .tools{margin-top:24px}
+#board{font-size:22px}#board strong{font:900 32px Arial;color:#5e479d}.sum{font-size:18px;margin:8px auto}
+.frame,.pool{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:min(290px,90%);margin:12px auto;padding:9px;border-radius:18px;background:#eef3f8}
+.frame i,.pool>*{aspect-ratio:1;border-radius:50%;border:2px dashed #a5b8cb;background:white}
+.pool{display:flex;flex-wrap:wrap;justify-content:center;background:transparent;width:100%;gap:5px;margin:0 auto;padding:0}
+.pool>*{width:min(9%,43px);padding:0}
+#board .red,#board .blue{border:0;box-shadow:inset 0 -5px #0001;background:radial-gradient(circle at 34% 28%,#ffa597 8%,#ff625c 12%)}
+#board .blue{background:radial-gradient(circle at 34% 28%,#bbf3ff 8%,#48aff6 12%)}
+[aria-pressed=true]{outline:5px solid #674cc4;outline-offset:4px}
+@media(max-width:650px){.advanced .friend{bottom:-107px}.advanced #msg,.sum{font-size:15px}#board{font-size:19px}.advanced .choices button{height:58px}.advanced .tools{margin-top:22px}.advanced main{padding-top:12px}.frame{width:235px}.pool>*{width:min(8.2%,39px)}}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="apple" viewBox="0 0 100 105"><path d="M50 35Q52 18 43 10" fill="none" stroke="#864a29" stroke-width="6"/><path fill="#71b747" d="M51 23Q54 3 79 4Q76 25 51 23"/><path fill="#dc3e40" d="M50 29C-8 3 -3 84 29 99Q36 102 50 98Q70 107 84 83C106 43 86 11 50 29"/><path fill="#ff5950" d="M50 29C-3 6 0 75 27 90Q38 96 49 92Q75 103 88 60Q96 10 50 29"/><path stroke="#ffb6a0" stroke-width="8" fill="none" d="M21 52Q22 42 31 39"/></symbol>
@@ -20,7 +31,7 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 <svg class="cloud" viewBox="0 0 200 86"><use href="#cloud"/></svg><svg class="cloud right" viewBox="0 0 200 86"><use href="#cloud"/></svg>
 <svg class="land" viewBox="0 0 1440 350" preserveAspectRatio="none"><path fill="#ade09e" d="M0 90Q140 0 430 200L920 220Q1270 -20 1440 64V350H0"/><path fill="#88cf8c" d="M0 134Q310 220 790 240Q1190 134 1440 188V350H0"/><path fill="#c3e987" d="M0 242Q310 126 826 266Q1180 338 1440 198V350H0"/><use href="#flower" transform="translate(75 253)"/><use href="#flower" transform="translate(132 284) scale(.6)"/><use href="#flower" transform="translate(1325 223) scale(1.2)"/><use href="#flower" transform="translate(1383 260) scale(.65)"/><use href="#flower" transform="translate(1180 305) scale(.55)"/></svg>
 <header><b><svg width="55" height="50" viewBox="0 0 180 160"><use href="#bun"/></svg> 小兔加法樂園</b><button onclick="guide.showModal()"><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>教學指南</button></header>
-<main><nav></nav><h1>一共有幾顆蘋果？</h1><div class="row"><div class="group"></div>＋<div class="group"></div>＝<div class="result">?</div></div>
+<main><button id="nine" onclick="toggleNine()">第 9 關 · 湊十法</button><nav></nav><h1>一共有幾顆蘋果？</h1><div id="board" hidden></div><div class="row"><div class="group"></div>＋<div class="group"></div>＝<div class="result">?</div></div>
 <p id="msg" aria-live="polite"></p><div class="choices"></div>
 <div class="tools"><button onclick="readQ()"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3ZM16 8Q20 12 16 16M19 4Q26 12 19 20"/></svg>聽題目</button><button onclick="hint()"><svg viewBox="0 0 24 24"><path d="M9 17C9 13 5 14 5 9A7 7 0 1 1 19 9C19 14 15 13 15 17ZM10 21H14"/></svg>一起數</button></div>
 <svg class="friend" viewBox="0 0 200 240"><ellipse cx="100" cy="227" rx="86" ry="10" fill="#639f5833"/><g fill="#fffbed" stroke="#734c44" stroke-width="4"><ellipse cx="100" cy="176" rx="55" ry="51" fill="#ffcc51"/><ellipse cx="63" cy="212" rx="26" ry="19"/><ellipse cx="137" cy="212" rx="26" ry="19"/></g><use href="#bun" width="180" height="160" x="10" transform="rotate(-9 100 110)"/><use href="#apple" x="61" y="132" width="78" height="83"/><g fill="#fffbef" stroke="#734c44" stroke-width="4"><ellipse cx="57" cy="177" rx="20" ry="16"/><ellipse cx="143" cy="177" rx="20" ry="16"/></g></svg></main>
@@ -28,20 +39,113 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 <p><b>① 先動手・2 分鐘</b><br>放 2 個積木，再拿來 1 個。請孩子把它們推在一起，邊指邊數，說出總數。</p>
 <p><b>② 看圖練習・5 分鐘</b><br>點一顆蘋果，數一聲。從左邊數到右邊，最後說出的數字就是總數。需要示範時按「一起數」。</p>
 <p><b>③ 說說看・3 分鐘</b><br>「＋」表示合起來，「＝」表示兩邊一樣多。請孩子念出「2 加 1 等於 3」，再用積木排出自己的題目。</p>
-<b>練習範圍</b>（更換後從第 1 題開始）<p class="tools"><button onclick="level(5)">5 以內</button><button onclick="level(10)">10 以內</button></p><button id="close" onclick="guide.close()">回到樂園</button></dialog>
+<p><b>第 9 關・湊十法</b><br>拿 8 個紅積木和 5 個藍積木。請孩子移 2 個藍積木補滿 10，再加剩下的 3 個。遇到三個數，先找兩個合起來是 10 的數。</p><b>練習範圍</b>（更換後從第 1 題開始）<p class="tools"><button onclick="level(5)">5 以內</button><button onclick="level(10)">10 以內</button></p><button id="close" onclick="guide.close()">回到樂園</button></dialog>
 <script>
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],guide=$('dialog'),msg=$('#msg');
 let limit,i,a,b,n,timer,done,qs;
 function stop(){clearInterval(timer);window.speechSynthesis?.cancel()}
 function say(t){if(!window.speechSynthesis){if(t.startsWith('有'))msg.textContent=t;return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.86;u.onerror=e=>{if(t.startsWith('有')&&e.error!='interrupted'&&e.error!='canceled')msg.textContent=t};speechSynthesis.speak(u)}
-function readQ(){say(done?a+' 加 '+b+' 等於 '+(a+b):'有'+a+'顆蘋果，再拿來'+b+'顆，一共有幾顆蘋果呢？')}
+function readQ(){if(limit===20)return tell9();say(done?a+' 加 '+b+' 等於 '+(a+b):'有'+a+'顆蘋果，再拿來'+b+'顆，一共有幾顆蘋果呢？')}
 function stars(){$('nav').innerHTML='<span>第 '+(i+1)+' 題 / 5</span>'+Array.from({length:5},(_,j)=>'<svg style="fill:'+(j<i+Number(done)?'#ffc53d':'#e2eaf2')+'" viewBox="0 0 40 40"><use href="#star"/></svg>').join('')}
 function count(el){if(el.querySelector('small'))return;el.insertAdjacentHTML('beforeend','<small>'+ ++n+'</small>');say(String(n));msg.textContent=n===a+b?'數完了！一共有 '+n+' 顆蘋果':'數到 '+n+' 了，繼續數！'}
-function hint(){stop();all('small').forEach(x=>x.remove());n=0;let fruits=all('.fruit button');function tick(){count(fruits[n]);if(n===fruits.length)clearInterval(timer)}timer=setInterval(tick,1050);tick()}
-function level(l,replay=false){if(l===limit&&!replay)return;limit=l;i=0;qs=l===5?[[2,1],[1,1],[2,2],[3,1],[3,2]]:[[3,3],[4,3],[5,3],[4,5],[5,5]];if(replay)qs=qs.map(([x,y])=>[y,x]).sort(()=>Math.random()-.5);all('dialog .tools button').forEach((x,j)=>x.classList.toggle('active',l===(j?10:5)));render()}
-function render(){stop();n=0;done=false;[a,b]=qs[i];stars();$('h1').textContent='一共有幾顆蘋果？';$('.result').textContent='?';msg.textContent='點一點蘋果，選出答案吧！';
+function hint(){if(limit===20)return tip9();stop();all('small').forEach(x=>x.remove());n=0;let fruits=all('.fruit button');function tick(){count(fruits[n]);if(n===fruits.length)clearInterval(timer)}timer=setInterval(tick,1050);tick()}
+function level(l,replay=false){if(l===limit&&!replay)return;limit=l;mode();i=0;qs=l===5?[[2,1],[1,1],[2,2],[3,1],[3,2]]:[[3,3],[4,3],[5,3],[4,5],[5,5]];if(replay)qs=qs.map(([x,y])=>[y,x]).sort(()=>Math.random()-.5);if(l===20){
+ qs=[[8,5],[9,3],[7,9],[6,3,4],[5,8,2]];
+ if(replay){
+   let rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
+   qs=[9,8,7].map(v=>[v,rand(11-v,9)]);
+   for(let v of [6,8]){let rest=rand(1,10);while([v,10-v].includes(rest))rest=rand(1,10);qs.push([v,10-v,rest].sort(()=>Math.random()-.5))}
+ }
+}
+all('dialog .tools button').forEach((x,j)=>x.classList.toggle('active',l===(j?10:5)));render()}
+function render(){stop();n=0;done=false;[a,b]=qs[i];stars();if(limit===20)return start9();$('h1').textContent='一共有幾顆蘋果？';$('.result').textContent='?';msg.textContent='點一點蘋果，選出答案吧！';
 all('.group').forEach((g,j)=>{let k=j?b:a;g.innerHTML='<div class="fruit '+(k>2?'many':'')+'">'+('<button aria-label="數蘋果" onclick="clearInterval(timer);count(this)"><svg viewBox="0 0 100 105"><use href="#apple"/></svg></button>').repeat(k)+'</div>'+k});
 let start=Math.min(limit-2,a+b-1);$('.choices').innerHTML=[start,start+1,start+2].sort(()=>Math.random()-.5).map(x=>'<button onclick="answer('+x+')">'+x+'</button>').join('')}
 function answer(x){stop();if(x!==a+b){msg.textContent='再試一次，兩邊的蘋果都要數喔！';say(msg.textContent);return}done=true;stars();$('.result').textContent=x;$('h1').textContent=i===4?'太棒了！集滿 5 顆星！':'答對了！';msg.textContent=a+' 加 '+b+' 等於 '+x+'，一共有 '+x+' 顆！';say($('h1').textContent+msg.textContent);$('.choices').innerHTML=i===4?'<button onclick="level(limit,true)">再玩一次</button>':'<button onclick="i++;render()">下一題 →</button>'}
+const nine=$('#nine'),board=$('#board'),headline=$('h1'),choices=$('.choices'),assist=$('.tools button+button');
+let stage,nums,pick,need,left,moved,first,question,clue,prior;
+function toggleNine(){
+ stop();
+ if(limit===20){level(prior);return}
+ prior=limit;level(20)
+}
+function mode(){
+ const on=limit===20;
+ nine.textContent=on?'← 回到基礎練習':'第 9 關 · 湊十法';
+ $('.row').style.display=on?'none':'flex';board.hidden=!on;
+ assist.lastChild.textContent=on?'給我提示':'一起數';
+ document.body.classList.toggle('advanced',on)
+}
+function start9(){
+ nums=qs[i];[a,b]=nums;first=-1;moved=0;need=10-a;left=nums.reduce((x,y)=>x+y)-10;
+ stage=nums.length===3?'pair':'find';draw()
+}
+function frame(filled,extra){
+ return '<div class="frame" aria-label="十格板">'+Array.from({length:10},(_,k)=>'<i class="'+(k<filled?'red':k<filled+extra?'blue':'')+'"></i>').join('')+'</div>'
+}
+function pool(k,clickable){
+ return '<div class="pool">'+(clickable?'<button class="blue" aria-label="移一顆藍球" onclick="moveBall()"></button>':'<i class="blue"></i>').repeat(k)+'</div>'
+}
+function moveBall(){
+ if(stage!=='move')return;
+ moved++;
+ if(moved===need){stage='rest';draw();say(question)}
+ else{draw();say('還差'+(need-moved)+'顆')}
+}
+function options(x,max){
+ let low=Math.max(1,Math.min(x-Math.floor(Math.random()*3),max-2));
+ let list=[low,low+1,low+2];
+ for(let k=2;k>0;k--){let j=Math.floor(Math.random()*(k+1));[list[k],list[j]]=[list[j],list[k]]}
+ choices.innerHTML=list.map(y=>'<button onclick="check9('+y+')">'+y+'</button>').join('')
+}
+function draw(){
+ const triple=nums.length===3,eq=nums.join(' ＋ '),total=10+left;
+ headline.textContent=eq+' ＝ '+(done?total:'？');
+ let html='',help='';
+ choices.innerHTML='';
+ if(stage==='pair'){
+   question=first<0?'哪兩個數合起來是 10？':'還要加幾，才是 10？';
+   clue=first<0?'先找 10 的好朋友，試試看第一個數。':'找找看，還差 '+(10-nums[first])+'。';
+   html=frame(first<0?0:nums[first],0);
+   help='點兩個數字，再加剩下的數。';
+   choices.innerHTML=nums.map((x,k)=>'<button aria-pressed="'+(first===k)+'" onclick="pair('+k+')">'+x+'</button>').join('')
+ }else if(stage==='find'||stage==='move'||stage==='rest'){
+   html=frame(a,moved)+pool(b-moved,stage==='move');
+   if(stage==='find'){
+     question=a+' 加幾會變成 10？';help='數一數，上面還有幾個空格？';clue='有 '+need+' 個空格，選 '+need+'。';options(need,b)
+   }else if(stage==='move'){
+     question='點藍球，填滿十格板';help=a+' ＋ '+moved+' ＝ '+(a+moved)+'，還差 '+(need-moved)+' 顆';clue='點下面的藍球，一次移一顆。'
+   }else{
+     question='下面還剩幾顆藍球？';help=a+' ＋ '+need+' ＝ 10，'+b+' 可以拆成 '+need+' 和幾？';clue='數數下面，還有 '+left+' 顆。';options(left,b)
+   }
+ }else{
+   html=frame(a,need)+pool(left,false);
+   question=done?(i===4?'太棒了！第 9 關完成！':'答對了！'):'湊好 10，再加剩下的數';
+   help=(triple?'':b+' ＝ '+need+' ＋ '+left+'　｜　')+a+' ＋ '+need+' ＝ 10';
+   html+='<div class="sum">'+help+'</div><strong>10 ＋ '+left+' ＝ '+(done?total:'？')+'</strong>';
+   help=done?'先湊十，再加 '+left+'，一共是 '+total+'。':'從 10 開始，往上數 '+left+' 個。';
+   clue=done?help:'跟著念，'+Array.from({length:left},(_,j)=>11+j).join('、');
+   if(done)choices.innerHTML=i===4?'<button onclick="level(20,true)">再玩一次</button>':'<button onclick="i++;render()">下一題 →</button>';
+   else options(total,20)
+ }
+ board.innerHTML='<b>'+question+'</b>'+html;msg.textContent=help;
+}
+function tell9(){say(nums.join(' 加 ')+'。'+question+'。'+msg.textContent)}
+function tip9(){msg.textContent=clue;say(clue)}
+function pair(k){
+ if(first===k){first=-1;draw();return}
+ if(first<0){first=k;draw();return}
+ if(nums[k]+nums[first]!==10){first=-1;draw();msg.textContent='這兩個數沒有湊成 10，換一對試試！';say(msg.textContent);return}
+ a=nums[first];need=nums[k];stage='total';draw();say(a+' 加 '+need+' 等於十，再加 '+left)
+}
+function check9(x){
+ const correct={find:need,rest:left,total:10+left}[stage];
+ if(x!==correct){msg.textContent={find:'再數一次，看看有幾個空格。',rest:'只數下面的藍球，再試一次。',total:'從 10 開始，往上數 '+left+' 個。'}[stage];say(msg.textContent);return}
+ if(stage==='find')stage='move';
+ else if(stage==='rest')stage='total';
+ else{done=true;stars()}
+ draw();say(done?question+msg.textContent:stage==='move'?a+' 加 '+need+' 等於十。'+question:b+' 拆成 '+need+' 和 '+left+'。十加'+left+'是多少？')
+}
+
 guide.onclose=()=>stop();$('header button').addEventListener('click',stop);level(5)
 </script></html>
