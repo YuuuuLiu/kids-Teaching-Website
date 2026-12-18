@@ -96,6 +96,8 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 .advanced .friend{bottom:-55px}
 @media(max-width:850px){#worlds{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:650px){#mathMap{padding:14px 10px}.mbar h2{font-size:19px}.mbar button,#earned,#menu button{font-size:14px;padding:9px}#worlds{grid-template-columns:repeat(2,1fr);gap:14px 10px;margin:15px 0}#worlds button{gap:3px;padding:9px 0;font-size:18px}#worlds strong{font-size:32px}#worlds span,#worlds small,#saveInfo{font-size:13px}#worlds em{font-size:18px}#worldName{font-size:15px}.objects{padding:5px;gap:2px}.objects button{font-size:clamp(24px,7.8vw,40px)}.objects small{font-size:13px}.wide button{font-size:clamp(32px,11vw,48px)}.equation{font-size:30px}.choices.pass button{width:43%;font-size:17px}.advanced .friend{bottom:-100px}}
+.objects.orchard{display:grid;width:min(100%,380px);margin:auto;grid-template:repeat(2,clamp(60px,11vh,84px))/repeat(3,1fr);justify-items:center;gap:6px;padding:10px}
+.objects.orchard button{width:min(100%,clamp(60px,11vh,84px));font-size:clamp(40px,8vh,60px)}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="apple" viewBox="0 0 100 105"><path d="M50 35Q52 18 43 10" fill="none" stroke="#864a29" stroke-width="6"/><path fill="#71b747" d="M51 23Q54 3 79 4Q76 25 51 23"/><path fill="#dc3e40" d="M50 29C-8 3 -3 84 29 99Q36 102 50 98Q70 107 84 83C106 43 86 11 50 29"/><path fill="#ff5950" d="M50 29C-3 6 0 75 27 90Q38 96 49 92Q75 103 88 60Q96 10 50 29"/><path stroke="#ffb6a0" stroke-width="8" fill="none" d="M21 52Q22 42 31 39"/></symbol>
@@ -147,7 +149,7 @@ nav{gap:6px;font-size:18px;color:#607491}nav svg{width:32px;height:32px;fill:#e2
 <svg class="friend" viewBox="0 0 200 240"><ellipse cx="100" cy="227" rx="86" ry="10" fill="#639f5833"/><g fill="#fffbed" stroke="#734c44" stroke-width="4"><ellipse cx="100" cy="176" rx="55" ry="51" fill="#ffcc51"/><ellipse cx="63" cy="212" rx="26" ry="19"/><ellipse cx="137" cy="212" rx="26" ry="19"/></g><use href="#bun" width="180" height="160" x="10" transform="rotate(-9 100 110)"/><use href="#apple" x="61" y="132" width="78" height="83"/><g fill="#fffbef" stroke="#734c44" stroke-width="4"><ellipse cx="57" cy="177" rx="20" ry="16"/><ellipse cx="143" cy="177" rx="20" ry="16"/></g></svg></main>
 <dialog id="guide"><h2>陪孩子玩加法</h2><p>從「數學樂園」開始，點選想練習的關卡。</p>大班｜約 10 分鐘｜準備 5 個積木
 <p><b>① 先動手・2 分鐘</b><br>放 2 個積木，再拿來 1 個。請孩子把它們推在一起，邊指邊數，說出總數。</p>
-<p><b>② 看圖練習・5 分鐘</b><br>點一顆蘋果，數一聲。從左邊數到右邊，最後說出的數字就是總數。需要示範時按「一起數」。</p>
+<p><b>② 看圖練習・5 分鐘</b><br>點一個水果，數一聲。從左邊數到右邊，最後說出的數字就是總數。需要示範時按「一起數」。</p>
 <p><b>③ 說說看・3 分鐘</b><br>「＋」表示合起來，「＝」表示兩邊一樣多。請孩子念出「2 加 1 等於 3」，再用積木排出自己的題目。</p>
 <p><b>第 9 關・湊十法</b><br>拿 8 個紅積木和 5 個藍積木。請孩子移 2 個藍積木補滿 10，再加剩下的 3 個。遇到三個數，先找兩個合起來是 10 的數。</p><p><b>怎麼選關？</b><br>第 1、4 關練習點數，接著可挑第 2、3、5、6 關看圖加法。第 7 關補滿十格板，第 8 關練心算，第 9 關拆數湊十，最後用第 10 關複習。每關答對 5 題就可以前進，也能自由選關。</p><button id="close" onclick="guide.close()">回到樂園</button></dialog>
 <script>
@@ -157,7 +159,7 @@ function stop(){clearInterval(timer);window.speechSynthesis?.cancel()}
 function say(t){if(!window.speechSynthesis){if(t.startsWith('有'))msg.textContent=t;return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=.86;u.onerror=e=>{if(t.startsWith('有')&&e.error!='interrupted'&&e.error!='canceled')msg.textContent=t};speechSynthesis.speak(u)}
 function stars(){$('nav').innerHTML='<span>第 '+(i+1)+' 題 / 5</span>'+Array.from({length:5},(_,j)=>'<svg style="fill:'+(j<i+Number(done)?'#ffc53d':'#e2eaf2')+'" viewBox="0 0 40 40"><use href="#star"/></svg>').join('')}
 const worlds=[
- ['🍎','蘋果果園','數數 1～5','顆蘋果'],
+ ['🍎','繽紛果園','數數 1～5','顆蘋果'],
  ['🐰','小兔農場','多 1 隻','隻小兔'],
  ['🍓','草莓花園','5 以內加法','顆草莓'],
  ['🐠','海底世界','數數 1～10','條小魚'],
@@ -189,11 +191,28 @@ function launch(w,resume=false){
  if(!resume){world=w;qs=makeSet(w);i=0;render()}else if(done){i++;render()}
  window.scrollTo(0,0)
 }
+const orchard=[['🍎','顆蘋果'],['🍊','顆橘子'],['🍌','根香蕉'],['🍐','顆梨子'],['🍑','顆桃子'],['🥝','顆奇異果'],['🍓','顆草莓'],['🍍','顆鳳梨']];
+let prevCounts=[],fruitOrder=[],fruitOffset=0;
+function orchardRound(){
+ const counts=[1,2,3,4,5];
+ let order=shuffle(counts);
+ if(prevCounts.length){
+   const valid=x=>x[0]!==prevCounts[4]&&x.every((v,k)=>v!==prevCounts[k]);
+   if(!valid(order)){
+     const shift=shuffle([1,2,3])[0];
+     order=prevCounts.slice(shift).concat(prevCounts.slice(0,shift))
+   }
+ }else fruitOrder=shuffle(orchard.map((_,k)=>k));
+ const set=order.map(x=>[x,0,'count',fruitOrder[(x-1+fruitOffset)%orchard.length],shuffle([0,1,2,3,4,5]).slice(0,x).sort((u,v)=>u-v)]);
+ prevCounts=order;fruitOffset=(fruitOffset+1)%orchard.length;
+ return set
+}
+function objectName(){return world===1?orchard[qs[i][3]][1]:worlds[world-1][3]}
 function makeSet(w){
  const rand=(lo,hi)=>lo+Math.floor(Math.random()*(hi-lo+1));
  const sums=(values,mode)=>values.map(v=>{let x=rand(Math.max(1,v-5),Math.min(5,v-1));return [x,v-x,mode]});
  switch(w){
- case 1:return shuffle([1,2,3,4,5]).map(x=>[x,0,'count']);
+ case 1:return orchardRound();
  case 2:return [1,2,...shuffle([3,4,5])].map(x=>[x,1,'add']);
  case 3:return shuffle([[1,1],[2,1],[2,2],[3,1],[3,2]]).map(([x,y])=>[...(Math.random()<.5?[x,y]:[y,x]),'add']);
  case 4:return shuffle([rand(1,4),rand(5,6),7,rand(8,9),10]).map(x=>[x,0,'count']);
@@ -219,7 +238,7 @@ function finish(){
 }
 function count(el){
  if(done||el.querySelector('small'))return;
- el.insertAdjacentHTML('beforeend','<small>'+ ++n+'</small>');say(String(n));msg.textContent=n===goal?'數完了！共 '+n+' '+worlds[world-1][3]+'。':'數到 '+n+' 了，繼續數！'
+ el.insertAdjacentHTML('beforeend','<small>'+ ++n+'</small>');say(String(n));msg.textContent=n===goal?'數完了！共 '+n+' '+objectName()+'。':'數到 '+n+' 了，繼續數！'
 }
 function hint(){
  stop();if(done)return readQ();if(kind==='bridge')return tip9();
@@ -232,8 +251,13 @@ function hint(){
  timer=setInterval(tick,980);tick()
 }
 function objects(x){
+ if(world===1){
+   const [ico,label]=orchard[qs[i][3]];
+   const pic=ico==='🍎'?'<svg viewBox="0 0 100 105"><use href="#apple"/></svg>':ico;
+   return '<div class="objects orchard">'+qs[i][4].map(slot=>'<button style="grid-area:'+ (1+Math.floor(slot/3))+' / '+(1+slot%3)+'" aria-label="數'+label+'" onclick="clearInterval(timer);count(this)">'+pic+'</button>').join('')+'</div>'
+ }
  const [ico,,,label]=worlds[world-1];
- return '<div class="objects '+(kind==='count'?'wide':'')+'">'+(x?('<button aria-label="數'+label+'" onclick="clearInterval(timer);count(this)">'+(world===1?'<svg viewBox="0 0 100 105"><use href="#apple"/></svg>':ico)+'</button>').repeat(x):'<span>空空的</span>')+'</div>'
+ return '<div class="objects '+(kind==='count'?'wide':'')+'">'+(x?('<button aria-label="數'+label+'" onclick="clearInterval(timer);count(this)">'+ico+'</button>').repeat(x):'<span>空空的</span>')+'</div>'
 }
 function render(){
  stop();n=0;done=false;choices.classList.remove('pass');[a,b,kind]=qs[i];if(world===9)kind='bridge';
@@ -241,7 +265,7 @@ function render(){
  stars();assist.lastChild.textContent=['count','add'].includes(kind)?'一起數':'給我提示';
  if(kind==='bridge')return start9();
  goal=kind==='missing'?b:a+b;
- let label=worlds[world-1][3],formula=a+' ＋ '+b+' ＝ ';
+ let label=objectName(),formula=a+' ＋ '+b+' ＝ ';
  voiceQ='一共有幾'+label+'？';
  msg.textContent='點一點，數一數，再選答案。';
  if(kind==='count'){board.innerHTML=objects(a)}
@@ -269,7 +293,7 @@ function answer(x){
  headline.textContent='答對了！';
  if(kind==='missing')board.innerHTML=frame(a,b)+'<div class="equation">'+a+' ＋ '+b+' ＝ 10</div>';
  else if(kind!=='count')$('#board .equation').textContent=a+' ＋ '+b+' ＝ '+goal;
- msg.textContent=kind==='count'?'共 '+goal+' '+worlds[world-1][3]+'！':a+' 加 '+b+' 等於 '+(a+b)+'！';
+ msg.textContent=kind==='count'?'共 '+goal+' '+objectName()+'！':a+' 加 '+b+' 等於 '+(a+b)+'！';
  finish();say(headline.textContent+msg.textContent)
 }
 function start9(){
