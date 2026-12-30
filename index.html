@@ -184,6 +184,25 @@ body.orchard11 header{padding-block:9px}
 @media(max-width:420px){.orchard11 main{padding:8px 6px}.orchard11 .crates{width:min(86%,262px)}.route11{font-size:13px}.route11 span{padding:5px 8px}.orchard11 .stock,.reserve11{height:64px}.reserve11 span{font-size:23px}}
 @media(max-height:740px){.orchard11 header{padding-block:2px}.orchard11 .crates{width:min(84%,225px)}.orchard11 #menu button{padding:6px 12px}.orchard11 .tools{margin-top:6px}.orchard11 h1{margin:4px auto}.orchard11 .stock,.reserve11{height:58px}.reserve11 span{font-size:23px}}
 @media(prefers-reduced-motion:reduce){.landed{animation:none}}
+html.penLock,html.penLock body{overflow:hidden;overscroll-behavior:none}
+html.penLock body{position:fixed;inset-inline:0;top:var(--penTop);width:100%}
+#penRoom{box-sizing:border-box;margin:0;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:12px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:linear-gradient(#e5f6ff,#f9f6ff);text-align:center}
+#penRoom[open]{display:grid;grid-template-columns:100%;grid-template-rows:auto auto 38px minmax(0,1fr) auto;gap:6px;align-items:center;justify-items:center}
+#penRoom::backdrop{background:#e5f6ff}
+#penRoom .penTop{margin:0;gap:clamp(4px,1.5vw,14px);width:100%}
+#penRoom button{padding:8px clamp(9px,2vw,20px);min-height:44px;color:#564587;background:#fff;box-shadow:0 3px 0 #d8d9ee;white-space:nowrap;line-height:1.2;font-size:clamp(14px,4vw,18px)}
+#penRoom .speakPen{font-size:clamp(22px,6vw,32px);background:#fff1c8;color:#6d491c}
+#penRoom #playPen,#penRoom #returnPen{color:#fff;background:#286b64;box-shadow:0 3px #164b46}
+#penRoom #penNote{margin:0;font-size:clamp(14px,3.6vw,18px);line-height:1.2}
+#penRoom .paper{width:100%;height:100%;min-height:0;min-width:0;display:grid;place-items:center;touch-action:none}
+#penRoom #pad{width:var(--side,1px);height:var(--side,1px);margin:0;touch-action:none}
+@media(orientation:landscape) and (max-height:560px){
+ #penRoom[open]{grid-template-columns:minmax(0,1fr) minmax(270px,44%);grid-template-rows:auto auto auto auto;gap:4px}
+ #penRoom .paper{grid-column:1;grid-row:1/5}
+ #penRoom button{font-size:14px;padding:7px;min-height:40px}
+ #penRoom .speakPen{font-size:21px}
+ #penRoom #penNote{font-size:15px}
+}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="apple" viewBox="0 0 100 105"><path d="M50 35Q52 18 43 10" fill="none" stroke="#864a29" stroke-width="6"/><path fill="#71b747" d="M51 23Q54 3 79 4Q76 25 51 23"/><path fill="#dc3e40" d="M50 29C-8 3 -3 84 29 99Q36 102 50 98Q70 107 84 83C106 43 86 11 50 29"/><path fill="#ff5950" d="M50 29C-3 6 0 75 27 90Q38 96 49 92Q75 103 88 60Q96 10 50 29"/><path stroke="#ffb6a0" stroke-width="8" fill="none" d="M21 52Q22 42 31 39"/></symbol>
@@ -227,7 +246,7 @@ body.orchard11 header{padding-block:9px}
 <div class="zhbar"><button onclick="zhOpen(false)">← 回首頁</button><b>注音樂園</b><button onclick="study(unit)">回到練習</button></div>
 <div id="groups"></div><div id="practice"></div><div id="audioNote" role="status"></div>
 <footer>單音與筆順取自<a href="https://language.moe.gov.tw/001/Upload/files/site_content/M0001/juyin/html_ch/index.html" target="_blank" rel="noopener">教育部《國語注音符號手冊》</a>，音檔轉為 MP3，筆畫資料轉為 SVG 路徑，依 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授權使用。</footer></section>
-<dialog id="zhGuide"><h2>陪孩子玩注音</h2><p>每天選一組，先點符號聽一遍，再請孩子跟著念。從「ㄅㄆㄇㄈ」開始，每次玩 5 題。</p><p>第 1～10 關只練習 37 個注音符號。先點一個符號，跟著念一遍，再按「聽音選注音」。需要重聽時，按「再聽一次」。</p><p>點選一個注音，再按「練習寫」。先按「看筆順」，再跟著橘色起點描寫。熟悉後可隱藏範字，試著自己寫。畫面只記錄筆數，不會自動評分。</p><fieldset class="parentSetting"><legend>家長設定</legend><label><input type="checkbox" id="extraLessons" onchange="setExtra(this.checked)"> 開放第 11～18 關</label><p>等孩子開始學聲調、拼音和詞語，再勾選這個選項。取消勾選就能回到單音練習。</p><small id="settingNote" role="status"></small></fieldset><button id="zhClose" style="padding:12px 24px;background:#7053b8;color:white;margin:auto" onclick="$('#zhGuide').close()">回到注音樂園</button></dialog>
+<dialog id="penRoom" aria-label="注音手寫練習"></dialog><dialog id="zhGuide"><h2>陪孩子玩注音</h2><p>每天選一組，先點符號聽一遍，再請孩子跟著念。從「ㄅㄆㄇㄈ」開始，每次玩 5 題。</p><p>第 1～10 關只練習 37 個注音符號。先點一個符號，跟著念一遍，再按「聽音選注音」。需要重聽時，按「再聽一次」。</p><p>點選一個注音，再按「練習寫」。手寫時畫面會固定，按「回去選字」就能恢復捲動。先按「看筆順」，再跟著橘色起點描寫。熟悉後可隱藏範字，試著自己寫。畫面只記錄筆數，不會自動評分。</p><fieldset class="parentSetting"><legend>家長設定</legend><label><input type="checkbox" id="extraLessons" onchange="setExtra(this.checked)"> 開放第 11～18 關</label><p>等孩子開始學聲調、拼音和詞語，再勾選這個選項。取消勾選就能回到單音練習。</p><small id="settingNote" role="status"></small></fieldset><button id="zhClose" style="padding:12px 24px;background:#7053b8;color:white;margin:auto" onclick="$('#zhGuide').close()">回到注音樂園</button></dialog>
 <section id="mathMap" hidden aria-label="數學樂園選關"><div class="mbar"><button onclick="showMath(false)">← 回首頁</button><h2>數學樂園</h2><span id="earned"></span></div><button id="resume" hidden onclick="launch(world,true)"></button><div id="worlds"></div><div id="saveInfo"></div></section>
 <main hidden><div id="menu"><button onclick="showMath(false)">← 首頁</button><b id="worldName"></b><button onclick="showMath(true)">選關</button></div><nav></nav><h1></h1><div id="board"></div>
 <p id="msg" aria-live="polite"></p><div class="choices"></div>
@@ -768,15 +787,45 @@ function editPen(clear){
  endDemo();const ink=$('#myInk');
  if(clear)ink.innerHTML='';else ink.lastElementChild?.remove();penTip()
 }
+const room=$('#penRoom');
+let penScroll=0,penObserver;
+function fitPen(){
+ if(!room.open)return;
+ const paper=room.querySelector('.paper');
+ if(paper)room.style.setProperty('--side',Math.max(1,Math.min(560,paper.clientWidth-12,paper.clientHeight-12))+'px')
+}
+function leavePen(){
+ if(!room.open)return;
+ quiet();endDemo();penObserver?.disconnect();room.close();room.innerHTML='';
+ document.documentElement.classList.remove('penLock');
+ document.body.style.removeProperty('--penTop');
+ study(unit);window.scrollTo(0,penScroll);
+ $('#writeBtn')?.focus({preventScroll:true})
+}
+room.addEventListener('cancel',e=>{e.preventDefault();leavePen()});
+room.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+room.addEventListener('wheel',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+window.addEventListener('resize',fitPen);
 function writeZh(ch){
  quiet();endDemo();letter=ch;
  const group=lessons.slice(0,10).findIndex(x=>x.includes(letter));
- if(group!==unit)study(group);
+ unit=group;
+ if(!room.open){
+  penScroll=window.scrollY;
+  document.body.style.setProperty('--penTop',-penScroll+'px');
+  document.documentElement.classList.add('penLock')
+ }
+ penObserver?.disconnect();
  const idx=alphabet.indexOf(letter);
- area.innerHTML='<div class="penTop"><button onclick="writeZh(alphabet['+((idx+36)%37)+'])">‹ 上一個</button><button class="speakPen" onclick="listen(letter)">'+letter+' 🔊</button><button onclick="writeZh(alphabet['+((idx+1)%37)+'])">下一個 ›</button></div>'+
+ room.innerHTML='<div class="penTop"><button onclick="writeZh(alphabet['+((idx+36)%37)+'])">‹ 上一個</button><button class="speakPen" onclick="listen(letter)">'+letter+' 🔊</button><button onclick="writeZh(alphabet['+((idx+1)%37)+'])">下一個 ›</button></div>'+
  '<div class="penTop"><button id="playPen" onclick="playPen()">▶ 看筆順</button><button id="switchPen" onclick="endDemo();ghost=!ghost;modelLayer()"></button></div>'+
- '<p id="penNote" aria-live="polite"></p><svg id="pad" aria-label="手寫練習區" viewBox="0 0 2048 2048"><path d="M1024 0V2048M0 1024H2048" stroke="#e9bfb2" stroke-width="9" stroke-dasharray="30 25"/><g id="ghost"></g><g id="demoInk"></g><g id="myInk" fill="none" stroke="#2366ad" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"></g></svg>'+
- '<div class="penTop"><button onclick="editPen(false)">↶ 退一筆</button><button onclick="editPen(true)">清空</button><button onclick="study(unit)">回去選字</button></div>';
+ '<p id="penNote" aria-live="polite"></p><div class="paper"><svg id="pad" aria-label="手寫練習區" viewBox="0 0 2048 2048"><path d="M1024 0V2048M0 1024H2048" stroke="#e9bfb2" stroke-width="9" stroke-dasharray="30 25"/><g id="ghost"></g><g id="demoInk"></g><g id="myInk" fill="none" stroke="#2366ad" stroke-width="96" stroke-linecap="round" stroke-linejoin="round"></g></svg></div>'+
+ '<div class="penTop"><button onclick="editPen(false)">↶ 退一筆</button><button onclick="editPen(true)">清空</button><button id="returnPen" onclick="leavePen()">回去選字</button></div>';
+ if(!room.open)room.showModal();
+ fitPen();
+ if(typeof ResizeObserver!=='undefined'){
+  penObserver=new ResizeObserver(fitPen);penObserver.observe(room.querySelector('.paper'))
+ }
  modelLayer();
  const pad=$('#pad'),ink=$('#myInk');
  let pointer=null,trail,path;
@@ -787,15 +836,15 @@ function writeZh(ch){
  }
  pad.onpointerdown=e=>{
   if(pointer!==null||e.button!==0)return;
-  e.preventDefault();endDemo();pointer=e.pointerId;pad.setPointerCapture(pointer);
+  e.preventDefault();endDemo();pointer=e.pointerId;try{pad.setPointerCapture(pointer)}catch{}
   path=document.createElementNS('http://www.w3.org/2000/svg','path');ink.appendChild(path);trail='';drawPoint(e)
  };
- pad.onpointermove=e=>{if(e.pointerId===pointer)drawPoint(e)};
+ pad.onpointermove=e=>{if(e.pointerId===pointer){if(e.cancelable)e.preventDefault();drawPoint(e)}};
  pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=e=>{
   if(e.pointerId!==pointer)return;
   if(e.type==='pointerup')drawPoint(e);
   pointer=null;penTip()
  };
- listen(ch);area.scrollIntoView({block:'start'})
+ listen(ch)
 }
 </script></html>
